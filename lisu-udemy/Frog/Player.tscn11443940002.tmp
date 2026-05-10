@@ -1,0 +1,172 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddcwet4fcjnvf"]
+
+[ext_resource type="PackedScene" uid="uid://b0wyhqvk8r0bq" path="res://Frog/rig.tscn" id="1_kt04s"]
+
+[sub_resource type="GDScript" id="GDScript_iibgb"]
+script/source = "extends CharacterBody3D
+
+@export var rig = $RigPivot/rig
+
+@export var speed := 5.0
+@export var jump_velocity := 4.5
+@export var camera_rig: Node3D
+
+func _physics_process(delta):
+	if camera_rig == null:
+		return
+
+	var input_x := Input.get_axis(\"move_left\", \"move_right\")
+	var input_z := Input.get_axis(\"move_backward\", \"move_forward\")
+
+	# kierunki z kamery
+	var forward := -camera_rig.global_transform.basis.z
+	var right := camera_rig.global_transform.basis.x
+
+	# ignorujemy nachylenie kamery
+	forward.y = 0
+	right.y = 0
+
+	forward = forward.normalized()
+	right = right.normalized()
+
+	var direction := (forward * input_z + right * input_x)
+
+	if direction.length() > 0:
+		direction = direction.normalized()
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.z = move_toward(velocity.z, 0, speed)
+	rig.update_animation_tree(direction)
+	
+	# grawitacja
+	if not is_on_floor():
+		velocity.y -= 9.8 * delta
+
+	# skok
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = jump_velocity
+
+	move_and_slide()
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_das1w"]
+
+[node name="Player" type="CharacterBody3D"]
+script = SubResource("GDScript_iibgb")
+speed = null
+jump_velocity = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_das1w")
+
+[node name="HorizontalPivot" type="Node3D" parent="."]
+
+[node name="VerticalPivot" type="Node3D" parent="HorizontalPivot"]
+
+[node name="RigPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="rig" parent="RigPivot" instance=ExtResource("1_kt04s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.243157, 0)
+
+[node name="Skeleton3D" parent="RigPivot/rig/rig" index="0"]
+bones/0/position = Vector3(-2.51671e-05, 0.874564, -0.0401581)
+bones/0/rotation = Quaternion(-0.0265013, -1.1324e-05, -7.10289e-05, 0.999649)
+bones/1/position = Vector3(-9.2959e-09, 0.136388, -0.0389944)
+bones/2/position = Vector3(1.13768e-05, 0.125608, 0.042514)
+bones/2/rotation = Quaternion(-0.0229626, 4.84705e-05, 8.34742e-05, 0.999736)
+bones/3/position = Vector3(2.02694e-05, 0.153886, 0.00194162)
+bones/3/rotation = Quaternion(0.114723, 1.94744e-05, 5.3096e-05, 0.993398)
+bones/4/position = Vector3(-4.15774e-12, 0.170664, 0.00123041)
+bones/4/rotation = Quaternion(0.0185175, -2.03352e-05, -3.48903e-05, 0.999829)
+bones/6/position = Vector3(-2.88174e-10, 0.0550769, 0.00141169)
+bones/6/rotation = Quaternion(0.0151482, -1.99698e-05, -3.53083e-05, 0.999885)
+bones/7/position = Vector3(-7.04942e-10, 0.0773053, 0.220096)
+bones/7/rotation = Quaternion(-0.613459, -9.47265e-08, 7.23729e-08, 0.789727)
+bones/10/position = Vector3(0.178886, 0.0913128, 0.0357663)
+bones/10/rotation = Quaternion(0.0933233, -0.0696674, 0.988041, -0.101056)
+bones/11/position = Vector3(-0.00306885, 0.12127, -0.0195679)
+bones/11/rotation = Quaternion(-0.0802972, 0.0333333, 0.00981831, 0.996165)
+bones/12/position = Vector3(2.35852e-07, 0.12288, 1.5953e-08)
+bones/12/rotation = Quaternion(0.461916, 0.0334468, -0.0186474, 0.886097)
+bones/13/position = Vector3(0.0002474, 0.149533, 0.0173162)
+bones/13/rotation = Quaternion(0.0575691, -0.0209101, -0.00202047, 0.998121)
+bones/14/position = Vector3(3.3349e-08, 0.150535, -3.48042e-08)
+bones/14/rotation = Quaternion(-0.000586351, -0.0147446, -0.0813617, 0.996575)
+bones/15/position = Vector3(0.0322323, 0.0225454, 0.00417988)
+bones/16/rotation = Quaternion(0.248623, 0.00488247, -0.0233606, 0.968306)
+bones/17/rotation = Quaternion(0.181081, -0.00012231, 0.0472628, 0.982332)
+bones/19/position = Vector3(8.69087e-06, 0.0808727, -1.3741e-06)
+bones/20/rotation = Quaternion(0.054694, 0.000112678, 0.00590745, 0.998486)
+bones/21/rotation = Quaternion(0.0639461, -9.75513e-05, -0.0106412, 0.997897)
+bones/23/position = Vector3(-3.30614e-05, 0.106248, 2.96699e-06)
+bones/23/rotation = Quaternion(-0.0100604, -0.0199578, -0.0386711, 0.999002)
+bones/24/rotation = Quaternion(0.120689, 0.00389959, -0.0290783, 0.992257)
+bones/25/rotation = Quaternion(0.0743443, -0.000431965, 0.0651532, 0.995102)
+bones/27/position = Vector3(-0.178886, 0.0913128, 0.0357663)
+bones/27/rotation = Quaternion(-0.0933374, -0.0697221, 0.988023, 0.10118)
+bones/28/position = Vector3(0.00306887, 0.121272, -0.0195679)
+bones/28/rotation = Quaternion(-0.0802669, -0.0331515, -0.00982209, 0.996174)
+bones/29/position = Vector3(-2.49063e-07, 0.122882, 1.37856e-07)
+bones/29/rotation = Quaternion(0.462495, -0.0332101, 0.0182812, 0.885811)
+bones/30/position = Vector3(-0.000247407, 0.149531, 0.0173162)
+bones/30/rotation = Quaternion(0.057571, 0.0211108, 0.00199453, 0.998116)
+bones/31/position = Vector3(-5.94646e-08, 0.150533, -3.63493e-08)
+bones/31/rotation = Quaternion(-0.000502462, 0.0150406, 0.0818281, 0.996533)
+bones/32/position = Vector3(-0.0322404, 0.0225384, 0.00418386)
+bones/33/rotation = Quaternion(0.248274, -0.00502043, 0.0236887, 0.968387)
+bones/34/rotation = Quaternion(0.180813, 0.0001352, -0.0472627, 0.982381)
+bones/36/position = Vector3(-2.8773e-06, 0.0808646, 5.96653e-06)
+bones/37/rotation = Quaternion(0.0547939, 0.000234563, -0.00598959, 0.99848)
+bones/38/rotation = Quaternion(0.0640825, 9.90256e-05, 0.0106412, 0.997888)
+bones/40/position = Vector3(3.02617e-05, 0.106258, -1.48874e-06)
+bones/40/rotation = Quaternion(-0.0101344, 0.0198445, 0.0389641, 0.998992)
+bones/41/rotation = Quaternion(0.120586, -0.00354798, 0.0290325, 0.992272)
+bones/42/rotation = Quaternion(0.0742397, 0.000438818, -0.0651532, 0.99511)
+bones/46/rotation = Quaternion(-0.373886, -0.614528, 0.694175, 0.0261932)
+bones/47/position = Vector3(5.18235e-08, 0.231007, -3.03046e-08)
+bones/47/rotation = Quaternion(3.28276e-07, -0.00587743, -2.22285e-09, 0.999983)
+bones/48/position = Vector3(3.91044e-08, 0.231007, -1.33105e-07)
+bones/48/rotation = Quaternion(0.447014, -0.00588141, 0.00293773, 0.894503)
+bones/49/position = Vector3(2.76051e-09, 0.184627, 1.86544e-08)
+bones/49/rotation = Quaternion(1.12191e-07, -0.00356502, 2.14592e-07, 0.999994)
+bones/50/position = Vector3(9.32386e-08, 0.184627, -5.6899e-08)
+bones/50/rotation = Quaternion(-0.493792, -0.060064, 0.115937, 0.859721)
+bones/51/position = Vector3(2.60674e-08, 0.202474, -1.70228e-07)
+bones/51/rotation = Quaternion(-0.000573008, 0.897465, -0.441086, -0.000271608)
+bones/52/position = Vector3(0.0681163, 0.0761591, 0.0171584)
+bones/53/rotation = Quaternion(0.00119808, 6.91741e-05, 0.00779856, 0.999969)
+bones/54/rotation = Quaternion(0.0768764, 8.14124e-05, -0.016264, 0.996908)
+bones/55/position = Vector3(0.000624071, 0.0953627, 0.0255251)
+bones/56/rotation = Quaternion(0.06034, -0.000235793, 0.000865726, 0.998177)
+bones/57/rotation = Quaternion(-0.0225009, -2.16478e-05, -0.00262747, 0.999743)
+bones/58/position = Vector3(-0.0736485, 0.0675754, 0.00547947)
+bones/59/rotation = Quaternion(0.00144806, -0.000353321, 0.00770221, 0.999969)
+bones/61/position = Vector3(-2.51751e-05, 0.874564, -0.0401581)
+bones/62/position = Vector3(0.0605507, 0.111896, -0.0174462)
+bones/62/rotation = Quaternion(0.378725, -0.568609, 0.725296, -0.0848371)
+bones/63/position = Vector3(3.15795e-08, 0.231008, -1.30648e-07)
+bones/63/rotation = Quaternion(4.84808e-08, 0.00597221, -5.42407e-08, 0.999982)
+bones/64/position = Vector3(-4.84895e-08, 0.231008, -7.5434e-08)
+bones/64/rotation = Quaternion(0.446936, 0.00597324, -0.0030029, 0.894541)
+bones/65/position = Vector3(-8.34632e-09, 0.184628, 1.11525e-08)
+bones/65/rotation = Quaternion(8.74649e-08, 0.00357651, -2.27952e-07, 0.999994)
+bones/66/position = Vector3(-5.15219e-09, 0.184628, -6.65465e-08)
+bones/66/rotation = Quaternion(-0.493829, 0.0600691, -0.115735, 0.859727)
+bones/67/position = Vector3(5.07203e-08, 0.202474, -7.60569e-08)
+bones/67/rotation = Quaternion(0.000514675, 0.897592, -0.440827, 0.000325216)
+bones/68/position = Vector3(-0.0681138, 0.076173, 0.017135)
+bones/69/rotation = Quaternion(0.00123863, 6.19656e-06, -0.00779216, 0.999969)
+bones/70/rotation = Quaternion(0.0772353, -7.55634e-05, 0.0162641, 0.99688)
+bones/71/position = Vector3(-0.000637478, 0.0953714, 0.0255139)
+bones/72/rotation = Quaternion(0.0604063, 8.55172e-05, -0.000851206, 0.998173)
+bones/73/rotation = Quaternion(-0.0221409, 2.26018e-05, 0.0026274, 0.999751)
+bones/74/position = Vector3(0.0736537, 0.0675637, 0.00550276)
+bones/75/rotation = Quaternion(0.00128774, 7.62095e-05, -0.00777652, 0.999969)
+
+[node name="AnimationTree" parent="RigPivot/rig" index="2"]
+parameters/MoveSpace/blend_position = -0.996364
+
+[editable path="RigPivot/rig"]

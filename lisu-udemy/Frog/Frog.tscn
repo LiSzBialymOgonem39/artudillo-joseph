@@ -1,0 +1,131 @@
+[gd_scene load_steps=5 format=3 uid="uid://bavfipkk7ji0l"]
+
+[sub_resource type="GDScript" id="GDScript_iibgb"]
+script/source = "extends CharacterBody3D
+
+
+const SPEED = 5.0
+const JUMP_VELOCITY = 4.5
+
+#the store x/y direction the player is look in
+var _look := Vector2.ZERO
+
+@export var mouse_sensitivity: float = 0.00075
+@export var min_boundary: float = -60
+@export var max_boundary: float= 10
+@export var animation_decay: float = 20
+
+@onready var horizontal_pivot: Node3D = $HorizontalPivot
+@onready var vertical_pivot: Node3D = $HorizontalPivot/VerticalPivot
+@onready var rig_pivot: Node3D = $RigPivot
+@onready var rig: Node3D = $RigPivot/Rig
+
+#widoczny kursor po esc
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+
+func _physics_process(delta: float) -> void: 
+	frame_camera_rotation()
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	var direction := get_movement_direction()
+	rig.update_animation_tree(direction)
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+		look_toward_direction(direction, delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+	
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"ui_cancel\"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			_look = -event.relative * mouse_sensitivity
+
+func get_movement_direction() -> Vector3:
+	var input_dir := Input.get_vector(\"move_left\", \"move_right\", \"move_forward\", \"move_backward\")
+	var input_vector := Vector3(input_dir.x, 0, input_dir.y).normalized()
+	return horizontal_pivot.global_transform.basis * input_vector
+
+
+
+func frame_camera_rotation() -> void:
+	horizontal_pivot.rotate_y(_look.x)
+	vertical_pivot.rotate_x(_look.y)
+	
+	vertical_pivot.rotation.x = clampf(
+		vertical_pivot.rotation.x, 
+		deg_to_rad(min_boundary), 
+		deg_to_rad(max_boundary)
+		)
+	
+
+	$SpringArm3D.global_transform=vertical_pivot.global_transform
+	_look = Vector2.ZERO
+	
+func look_toward_direction(direction: Vector3, delta: float) -> void:
+	var target_transform := rig_pivot.global_transform.looking_at(
+		rig_pivot.global_position + direction, Vector3. UP, true
+	)
+	rig_pivot.global_transform = rig_pivot.global_transform.interpolate_with(
+		target_transform,
+		1.0 - exp(-animation_decay * delta)
+	)
+	
+ 
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_das1w"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_das1w"]
+length = 0.001
+
+[sub_resource type="GDScript" id="GDScript_8xu3y"]
+script/source = "extends SpringArm3D
+
+@export var target: Node3D
+@export var decay: float = 20.0
+
+func _physics_process(delta: float) -> void:
+	global_transform = global_transform.interpolate_with(
+		target.global_transform, 
+		1.0 - exp(-decay * delta)
+		)
+"
+
+[node name="Player" type="CharacterBody3D"]
+script = SubResource("GDScript_iibgb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_das1w")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.959314, 0.282341, 0, -0.282341, 0.959314, 0, 0, 0)
+shape = SubResource("SeparationRayShape3D_das1w")
+spring_length = 4.0
+script = SubResource("GDScript_8xu3y")
+target = NodePath("../HorizontalPivot/VerticalPivot")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.964608, -0.263688, 0, 0.263688, 0.964608, 0, 0, 0)
+
+[node name="HorizontalPivot" type="Node3D" parent="."]
+
+[node name="VerticalPivot" type="Node3D" parent="HorizontalPivot"]
+
+[node name="RigPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)

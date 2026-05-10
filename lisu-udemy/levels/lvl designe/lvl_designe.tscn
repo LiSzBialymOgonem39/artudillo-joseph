@@ -1,0 +1,228 @@
+[gd_scene load_steps=7 format=3 uid="uid://cdeeeki1l3wnr"]
+
+[ext_resource type="PackedScene" uid="uid://4oyvcfjthiyh" path="res://PlayerController/player_controller.tscn" id="1_34vvd"]
+[ext_resource type="Material" uid="uid://b0rfw5ki82exc" path="res://levels/lvl designe/materials of lvl/emmision_orange_3d.tres" id="1_yyedk"]
+[ext_resource type="Texture2D" uid="uid://dnx2lsiobb1hn" path="res://addons/grappling_hook_3d/example/dot_crosshair.png" id="3_bxydv"]
+[ext_resource type="Script" uid="uid://bx3ebtmtt75c2" path="res://levels/lvl designe/texture_rect.gd" id="4_4l1e3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_34vvd"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Environment" id="Environment_34vvd"]
+
+[node name="lvl" type="Node3D"]
+
+[node name="hookable" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.22095)
+use_collision = true
+size = Vector3(7, 1, 14.5581)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D"]
+transform = Transform3D(0.0704007, 0, -0.997519, 0, 1, 0, 0.997519, 0, 0.0704007, -9.62505, 0, -0.863944)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D"]
+transform = Transform3D(0.998571, -0.0155547, -0.0511286, -0.00880644, 0.895735, -0.444501, 0.0527118, 0.444316, 0.894318, -1.15139, -8.33103, 24.6928)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D/CSGBox3D"]
+transform = Transform3D(0.997856, -0.00459782, -0.0652808, 0.0341559, 0.887476, 0.459587, 0.055822, -0.460832, 0.88573, -1.38098, 6.23596, 24.6854)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D"]
+transform = Transform3D(0.997856, -0.00459782, -0.0652808, 0.0341559, 0.887476, 0.459587, 0.055822, -0.460832, 0.88573, -1.38098, 6.23596, 24.6854)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D"]
+transform = Transform3D(0.997856, -0.00459782, -0.0652808, 0.0341559, 0.887476, 0.459587, 0.055822, -0.460832, 0.88573, -1.38098, 6.23596, 24.6854)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D/CSGBox3D"]
+transform = Transform3D(0.997856, -0.00459782, -0.0652808, 0.0341559, 0.887476, 0.459587, 0.055822, -0.460832, 0.88573, -1.38098, 6.23596, 24.6854)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="hookable/CSGBox3D"]
+transform = Transform3D(0.0101751, 0, 0.999948, 0, 1, 0, -0.999948, 0, 0.0101751, -43.3115, 0, 28.1706)
+use_collision = true
+size = Vector3(7, 1, 14.5581)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D2"]
+transform = Transform3D(0.0704007, 0, -0.997519, 0, 1, 0, 0.997519, 0, 0.0704007, -9.62505, 0, -0.863944)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="hookable/CSGBox3D"]
+transform = Transform3D(-0.999847, 0, 0.0174873, 0, 1, 0, -0.0174873, 0, -0.999847, -33.645, 0, 59.1598)
+use_collision = true
+size = Vector3(7, 1, 14.5581)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D3"]
+transform = Transform3D(0.0704007, 0, -0.997519, 0, 1, 0, 0.997519, 0, 0.0704007, -9.62505, 0, -0.863944)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D3"]
+transform = Transform3D(0.0101751, 0, 0.999948, 0, 1, 0, -0.999948, 0, 0.0101751, -43.3115, 0, 28.1706)
+use_collision = true
+size = Vector3(7, 1, 14.5581)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="hookable/CSGBox3D/CSGBox3D3/CSGBox3D2"]
+transform = Transform3D(0.0704007, 0, -0.997519, 0, 1, 0, 0.997519, 0, 0.0704007, -9.62505, 0, -0.863944)
+use_collision = true
+size = Vector3(7, 1, 33.8561)
+material = ExtResource("1_yyedk")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="hookable/CSGBox3D"]
+transform = Transform3D(-8.20374, 0, 0.143483, 0, 8.205, 0, -0.143483, 0, -8.20374, 0.0916824, -3.85461, 48.9692)
+use_collision = true
+height = 7.00623
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="hookable"]
+transform = Transform3D(1, 0, 0, 0, 0.962465, 0.271407, 0, -0.271407, 0.962465, 0, -8.96183, 4.99097)
+use_collision = true
+size = Vector3(7, 1, 26.9819)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="hookable"]
+transform = Transform3D(1, 0, 0, 0, 0.999856, 0.0169987, 0, -0.0169987, 0.999856, 0, -8.28484, 4.99097)
+use_collision = true
+size = Vector3(7, 1, 26.9819)
+material = ExtResource("1_yyedk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="hookable"]
+transform = Transform3D(1, 0, 0, 0, 0.628004, 0.77821, 0, -0.77821, 0.628004, 0.270844, -5.95017, 15.8822)
+use_collision = true
+size = Vector3(8.15778, 1, 12)
+material = ExtResource("1_yyedk")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="hookable"]
+transform = Transform3D(3.935, 0, 0, 0, 3.935, 0, 0, 0, 3.935, 0.497128, 2.07111, 11.7405)
+use_collision = true
+material = ExtResource("1_yyedk")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="hookable"]
+transform = Transform3D(3.935, 0, 0, 0, 3.935, 0, 0, 0, 3.935, 0.497128, -1.65233, -4.0237)
+use_collision = true
+material = ExtResource("1_yyedk")
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="hookable"]
+transform = Transform3D(4.635, 0, 0, 0, 4.635, 0, 0, 0, 4.635, 0.580408, -0.705256, 16.112)
+use_collision = true
+outer_radius = 1.01391
+material = SubResource("StandardMaterial3D_34vvd")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="hookable"]
+transform = Transform3D(8.205, 0, 0, 0, 8.205, 0, 0, 0, 8.205, -33.5533, -3.85461, 14)
+use_collision = true
+height = 7.00623
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="hookable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, -20.5553)
+
+[node name="unhookable" type="Node3D" parent="."]
+
+[node name="PlayerController" parent="." node_paths=PackedStringArray("frog_collision", "frog", "ball_collision", "ball", "spring_arm") instance=ExtResource("1_34vvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.908529, 2.886, 0)
+frog_collision = NodePath("Player/CollisionShape3D")
+frog = NodePath("Player")
+ball_collision = NodePath("Ball/CollisionShape3D")
+ball = NodePath("Ball")
+spring_arm = NodePath("camera_rig/PlayerController_SpringArm")
+
+[node name="Ball" parent="PlayerController" index="0" node_paths=PackedStringArray("camera_rig")]
+mass = 1.0
+camera_rig = NodePath("../camera_rig/PlayerController_SpringArm")
+rolling_friction = 0.999
+max_angular_speed = 2.0
+ground_check_distance = 1.0
+
+[node name="Player" parent="PlayerController" index="1" node_paths=PackedStringArray("camera_rig", "grapple_controller")]
+camera_rig = NodePath("../camera_rig/PlayerController_SpringArm")
+grapple_controller = NodePath("../GrappleController")
+
+[node name="Skeleton3D" parent="PlayerController/Player/RigPivot/rig/rig" index="0"]
+bones/0/position = Vector3(-7.79921e-16, 0.825292, -0.040129)
+bones/4/position = Vector3(-1.1467e-11, 0.170866, 0.0184613)
+bones/6/position = Vector3(-2.86586e-10, 0.0549923, 0.00334648)
+bones/6/rotation = Quaternion(0.0522583, -2.75639e-14, -3.46442e-14, 0.998634)
+bones/10/rotation = Quaternion(0.0834801, -0.0458391, 0.986148, -0.135803)
+bones/11/position = Vector3(-0.00267421, 0.120418, -0.0198712)
+bones/11/rotation = Quaternion(-0.0831, 0.0251103, 0.00781466, 0.996194)
+bones/12/position = Vector3(2.3132e-07, 0.122076, 2.54497e-08)
+bones/12/rotation = Quaternion(0.424744, 0.0250291, -0.0128792, 0.904876)
+bones/13/rotation = Quaternion(0.0575907, -0.0293539, -0.00251845, 0.997905)
+bones/14/rotation = Quaternion(0.0184173, -0.023369, -0.116278, 0.992771)
+bones/27/rotation = Quaternion(-0.0834806, -0.0458394, 0.986148, 0.135803)
+bones/28/position = Vector3(0.00267418, 0.120418, -0.0198711)
+bones/28/rotation = Quaternion(-0.0830998, -0.0251104, -0.00781455, 0.996194)
+bones/29/position = Vector3(-2.30083e-07, 0.122076, -1.13905e-08)
+bones/29/rotation = Quaternion(0.424745, -0.0250293, 0.0128791, 0.904876)
+bones/30/rotation = Quaternion(0.057591, 0.0293539, 0.002518, 0.997905)
+bones/31/rotation = Quaternion(0.0184168, 0.0233691, 0.116278, 0.992771)
+bones/46/rotation = Quaternion(-0.371078, -0.650287, 0.662717, 0.0153166)
+bones/47/rotation = Quaternion(1.47743e-07, -0.00489832, -2.85558e-08, 0.999988)
+bones/48/rotation = Quaternion(0.545007, -0.00474815, 0.00308632, 0.838412)
+bones/49/rotation = Quaternion(1.78514e-07, -0.000413246, 1.34723e-07, 1)
+bones/50/rotation = Quaternion(-0.548136, -0.0557917, 0.126596, 0.824868)
+bones/61/position = Vector3(-1.13512e-08, 0.825292, -0.040129)
+bones/62/rotation = Quaternion(0.378975, -0.605737, 0.695689, -0.0740139)
+bones/63/rotation = Quaternion(7.851e-08, 0.00489837, -5.24532e-08, 0.999988)
+bones/64/rotation = Quaternion(0.545007, 0.00474808, -0.00308622, 0.838413)
+bones/65/rotation = Quaternion(2.02518e-07, 0.000413203, -1.47295e-07, 1)
+bones/66/rotation = Quaternion(-0.548136, 0.0557917, -0.126596, 0.824868)
+
+[node name="GrappleController" parent="PlayerController" index="2" node_paths=PackedStringArray("rope")]
+rope = NodePath("../rope")
+stiffness = 50.0
+damping_strength = 10.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" node_paths=PackedStringArray("ray")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_bxydv")
+script = ExtResource("4_4l1e3")
+ray = NodePath("../../PlayerController/camera_rig/PlayerController_SpringArm/Camera3D/RayCast3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_34vvd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.214377, 0.976751, 0, -0.976751, -0.214377, 0, 6.72566, 0)
+
+[editable path="PlayerController"]
+[editable path="PlayerController/Ball"]
+[editable path="PlayerController/Player"]
+[editable path="PlayerController/Player/RigPivot/rig"]
