@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://lw4o8p3avjo"]
+
+[ext_resource type="Script" uid="uid://25ter3irs4e" path="res://levels/grapple_controller.gd" id="1_a4v47"]
+
+[node name="GrappleController" type="Node"]
+script = ExtResource("1_a4v47")
+stiffness = 10.0

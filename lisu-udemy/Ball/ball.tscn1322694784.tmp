@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://cuo1irjwj1mho"]
+
+[ext_resource type="Script" uid="uid://bkv034e0lkd5w" path="res://Ball/ball.gd" id="1_6plaf"]
+[ext_resource type="Texture2D" uid="uid://75q662no4ks6" path="res://Ball/Okleina-meblowa-szachownica-czarno-biala-kratka-polysk.jpg" id="2_65gad"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6plaf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pwunn"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_biv8x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ngrkv"]
+albedo_texture = ExtResource("2_65gad")
+
+[node name="ball" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_6plaf")
+script = ExtResource("1_6plaf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+visibility_parent = NodePath("MeshInstance3D")
+shape = SubResource("SphereShape3D_pwunn")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+mesh = SubResource("SphereMesh_biv8x")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_ngrkv")

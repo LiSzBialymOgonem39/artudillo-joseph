@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dntfpsty4bqfx"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_846wn"]
+top_radius = 0.03
+bottom_radius = 0.03
+
+[node name="rope" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -1)
+mesh = SubResource("CylinderMesh_846wn")

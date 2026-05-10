@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://4oyvcfjthiyh"]
+
+[ext_resource type="Script" uid="uid://onxy7uwxpxuc" path="res://levels/player_controller.gd" id="1_bue73"]
+[ext_resource type="PackedScene" uid="uid://cuo1irjwj1mho" path="res://Ball/ball.tscn" id="2_c7lc1"]
+[ext_resource type="PackedScene" uid="uid://ddcwet4fcjnvf" path="res://Frog/Player.tscn" id="3_owivs"]
+[ext_resource type="Script" uid="uid://ddc2ykqrwdymw" path="res://levels/ball_springarm.gd" id="4_k6d7u"]
+[ext_resource type="PackedScene" uid="uid://lw4o8p3avjo" path="res://PlayerController/GrappleController/grapple_controller.tscn" id="5_c7lc1"]
+[ext_resource type="PackedScene" uid="uid://dntfpsty4bqfx" path="res://rope/rope.tscn" id="6_owivs"]
+
+[node name="PlayerController" type="Node3D"]
+script = ExtResource("1_bue73")
+
+[node name="Ball" parent="." instance=ExtResource("2_c7lc1")]
+mass = 100.0
+gravity_scale = 4.0
+
+[node name="Player" parent="." instance=ExtResource("3_owivs")]
+
+[node name="Skeleton3D" parent="Player/RigPivot/rig/rig" index="0"]
+bones/0/position = Vector3(3.62055e-15, 0.875338, -0.040129)
+bones/4/position = Vector3(-6.03991e-13, 0.170661, 0.000960073)
+bones/6/position = Vector3(-2.86578e-10, 0.0550792, 0.0013745)
+bones/6/rotation = Quaternion(0.0148498, -2.67874e-14, -4.9168e-14, 0.99989)
+bones/10/rotation = Quaternion(0.0933776, -0.0697669, 0.988113, -0.100233)
+bones/11/position = Vector3(-0.00308247, 0.1213, -0.0195982)
+bones/11/rotation = Quaternion(-0.0804161, 0.033265, 0.00984229, 0.996158)
+bones/12/position = Vector3(2.36072e-07, 0.122912, 1.56561e-08)
+bones/12/rotation = Quaternion(0.462149, 0.0334439, -0.0185844, 0.885977)
+bones/13/rotation = Quaternion(0.0576744, -0.0207418, -0.00202319, 0.998118)
+bones/14/rotation = Quaternion(-0.00124187, -0.0145256, -0.0807319, 0.996629)
+bones/27/rotation = Quaternion(-0.0933778, -0.0697662, 0.988113, 0.100233)
+bones/28/position = Vector3(0.00308249, 0.1213, -0.0195981)
+bones/28/rotation = Quaternion(-0.0803648, -0.0334361, -0.00988429, 0.996156)
+bones/29/position = Vector3(-2.49448e-07, 0.122912, 1.4089e-07)
+bones/29/rotation = Quaternion(0.462147, -0.033444, 0.0185842, 0.885977)
+bones/30/rotation = Quaternion(0.0576762, 0.0205528, 0.00201227, 0.998122)
+bones/31/rotation = Quaternion(-0.00124153, 0.0145256, 0.080732, 0.996629)
+bones/46/rotation = Quaternion(-0.373925, -0.613863, 0.694734, 0.0263995)
+bones/47/rotation = Quaternion(3.25702e-07, -0.00589233, 2.13774e-09, 0.999983)
+bones/48/rotation = Quaternion(0.444798, -0.00589299, 0.00292676, 0.895607)
+bones/49/rotation = Quaternion(1.23087e-07, -0.00382946, 2.27145e-07, 0.999993)
+bones/50/rotation = Quaternion(-0.492887, -0.0603686, 0.11587, 0.860228)
+bones/61/position = Vector3(-3.76549e-09, 0.875338, -0.040129)
+bones/62/rotation = Quaternion(0.378482, -0.567815, 0.725999, -0.0852298)
+bones/63/rotation = Quaternion(3.8734e-08, 0.00589239, -5.83376e-08, 0.999983)
+bones/64/rotation = Quaternion(0.444797, 0.00589289, -0.00292673, 0.895607)
+bones/65/rotation = Quaternion(1.17358e-07, 0.00382953, -2.22528e-07, 0.999993)
+bones/66/rotation = Quaternion(-0.492887, 0.0603686, -0.11587, 0.860228)
+
+[node name="GrappleController" parent="." node_paths=PackedStringArray("ray", "player", "ball", "player_body_to_ignore", "ball_body_to_ignore") instance=ExtResource("5_c7lc1")]
+ray = NodePath("../camera_rig/PlayerController_SpringArm/Camera3D/RayCast3D")
+player = NodePath("../Player")
+ball = NodePath("../Ball")
+player_body_to_ignore = NodePath("../Player")
+ball_body_to_ignore = NodePath("../Ball")
+damping_strength = 1.0
+
+[node name="camera_rig" type="Node3D" parent="."]
+
+[node name="PlayerController_SpringArm" type="SpringArm3D" parent="camera_rig" node_paths=PackedStringArray("target")]
+transform = Transform3D(-1, 2.23318e-08, -8.45224e-08, 0, 0.966823, 0.255446, 8.74228e-08, 0.255446, -0.966823, 0, 0, 0)
+spring_length = 4.0
+script = ExtResource("4_k6d7u")
+target = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="camera_rig/PlayerController_SpringArm"]
+
+[node name="RayCast3D" type="RayCast3D" parent="camera_rig/PlayerController_SpringArm/Camera3D"]
+target_position = Vector3(0, -1, -50)
+
+[node name="rope" parent="." instance=ExtResource("6_owivs")]
+
+[editable path="Ball"]
+[editable path="Player"]
+[editable path="Player/RigPivot/rig"]
